@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery — NeuralCanvas AI Art Studio</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="noise-overlay"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Lightbox -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose"><i class="ri-close-line"></i></button>
+      <button class="lightbox-prev" id="lightboxPrev"><i class="ri-arrow-left-line"></i></button>
+      <button class="lightbox-next" id="lightboxNext"><i class="ri-arrow-right-line"></i></button>
+      <img id="lightboxImg" src="" alt=""/>
+      <div class="lightbox-info">
+        <span id="lightboxStyle" class="lb-style-tag"></span>
+        <p id="lightboxPrompt"></p>
+        <button class="lb-download" id="lbDownloadBtn"><i class="ri-download-2-line"></i> Download HD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-mark">N</span><span class="logo-text">NeuralCanvas</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#generator">Generator</a></li>
+        <li><a href="gallery.html" class="active-link">Gallery</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-ghost">Back to Home</a>
+        <a href="index.html#generator" class="btn-primary"><i class="ri-sparkling-2-fill"></i> Create Art</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- GALLERY HERO -->
+  <section class="gallery-page-hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="container">
+      <div class="gph-content">
+        <div class="hero-badge reveal"><span class="badge-dot"></span><span>Community Gallery &bull; 2M+ Artworks</span></div>
+        <h1 class="hero-title reveal">A Universe of <span class="gradient-text">Creativity</span></h1>
+        <p class="hero-sub reveal">Explore stunning AI artworks created by our global community of artists and dreamers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY CONTENT -->
+  <section class="gallery-full-section">
+    <div class="container">
+      <!-- Filters + Search -->
+      <div class="gallery-toolbar reveal">
+        <div class="gallery-filters" id="galleryFilters">
+          <button class="gf-btn active" data-cat="all">All Works</button>
+          <button class="gf-btn" data-cat="portrait">Portrait</button>
+          <button class="gf-btn" data-cat="nature">Nature</button>
+          <button class="gf-btn" data-cat="cyberpunk">Cyberpunk</button>
+          <button class="gf-btn" data-cat="anime">Anime</button>
+          <button class="gf-btn" data-cat="abstract">Abstract</button>
+          <button class="gf-btn" data-cat="fantasy">Fantasy</button>
+          <button class="gf-btn" data-cat="animals">Animals</button>
+        </div>
+        <div class="gallery-search-wrap">
+          <i class="ri-search-line"></i>
+          <input type="text" id="gallerySearch" placeholder="Search artworks..." class="gallery-search-input"/>
+        </div>
+      </div>
+
+      <!-- Sort bar -->
+      <div class="gallery-sortbar reveal">
+        <span class="gallery-count" id="galleryCount">Showing 40 artworks</span>
+        <div class="gallery-sort">
+          <span>Sort by:</span>
+          <select id="gallerySort" class="gen-select">
+            <option>Most Popular</option>
+            <option>Newest First</option>
+            <option>Most Downloaded</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Masonry Grid -->
+      <div class="gallery-masonry" id="galleryMasonry"></div>
+
+      <!-- Load More -->
+      <div class="gallery-load-more reveal">
+        <button class="btn-hero-ghost" id="loadMoreBtn">
+          <i class="ri-refresh-line"></i> Load More Artworks
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:1px solid rgba(120,100,200,0.12); padding-top:24px; margin-top:0">
+        <p>&copy; 2025 NeuralCanvas Inc. All rights reserved.</p>
+        <a href="index.html" class="btn-ghost">Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>

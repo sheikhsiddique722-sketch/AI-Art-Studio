@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralCanvas — AI Art Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="noise-overlay"></div>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeSignupModal"><i class="ri-close-line"></i></button>
+      <div class="modal-header">
+        <div class="modal-logo"><span class="logo-mark">N</span></div>
+        <h2>Join NeuralCanvas</h2>
+        <p>Create stunning AI art in seconds</p>
+      </div>
+      <form class="signup-form" id="signupForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="Alex" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="Rivera" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="alex@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="gender" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>I am a...</label>
+            <select id="userType" required>
+              <option value="">Select role</option>
+              <option>Artist</option>
+              <option>Designer</option>
+              <option>Student</option>
+              <option>Content Creator</option>
+              <option>Developer</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-form-submit">
+          <i class="ri-sparkling-2-fill"></i> Create Free Account
+        </button>
+        <p class="form-fine">By signing up, you agree to our Terms &amp; Privacy Policy.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- WELCOME MODAL -->
+  <div class="modal-overlay" id="welcomeModal">
+    <div class="modal-box welcome-box">
+      <div class="welcome-anim">
+        <div class="welcome-ring w1"></div>
+        <div class="welcome-ring w2"></div>
+        <div class="welcome-ring w3"></div>
+        <div class="welcome-emoji">🎉</div>
+      </div>
+      <h2 id="welcomeTitle">Welcome to NeuralCanvas!</h2>
+      <p id="welcomeSub">Your creative journey starts now.</p>
+      <div class="welcome-stats">
+        <div><span class="w-stat-n" id="wStat1">0</span><span>Free Images</span></div>
+        <div><span class="w-stat-n" id="wStat2">0</span><span>Art Styles</span></div>
+        <div><span class="w-stat-n" id="wStat3">0</span><span>MB Storage</span></div>
+      </div>
+      <button class="btn-form-submit" id="goToGenerator">
+        <i class="ri-sparkling-2-fill"></i> Start Creating Now
+      </button>
+    </div>
+  </div>
+
+  <!-- GET STARTED FREE MODAL -->
+  <div class="modal-overlay" id="getStartedModal">
+    <div class="modal-box gs-box">
+      <button class="modal-close" id="closeGsModal"><i class="ri-close-line"></i></button>
+      <div class="gs-hero-wrap">
+        <div class="gs-orb"></div>
+        <i class="ri-sparkling-2-fill gs-big-icon"></i>
+      </div>
+      <h2>Everything you need to create</h2>
+      <p>Start with 20 free images every month. No credit card required.</p>
+      <ul class="gs-list">
+        <li><i class="ri-check-line"></i> 20 images/month free forever</li>
+        <li><i class="ri-check-line"></i> 10 art styles included</li>
+        <li><i class="ri-check-line"></i> Standard HD quality</li>
+        <li><i class="ri-check-line"></i> Community gallery access</li>
+      </ul>
+      <button class="btn-form-submit" id="gsSignupBtn">
+        <i class="ri-user-add-line"></i> Sign Up Free
+      </button>
+      <button class="btn-ghost-modal" id="gsSkipBtn">Maybe Later</button>
+    </div>
+  </div>
+
+  <!-- PRO MODAL -->
+  <div class="modal-overlay" id="proModal">
+    <div class="modal-box pro-box">
+      <button class="modal-close" id="closeProModal"><i class="ri-close-line"></i></button>
+      <div class="pro-crown"><i class="ri-vip-crown-fill"></i></div>
+      <div class="pro-badge-label">PRO PLAN</div>
+      <h2>Unlock Full Creative Power</h2>
+      <p>Everything in Free, plus professional tools for serious creators.</p>
+      <div class="pro-price-display">
+        <span class="pro-cur">$</span><span class="pro-amt">19</span><span class="pro-per">/month</span>
+      </div>
+      <ul class="gs-list">
+        <li><i class="ri-check-line"></i> 500 images/month</li>
+        <li><i class="ri-check-line"></i> All 50+ art styles</li>
+        <li><i class="ri-check-line"></i> HD 1080px downloads</li>
+        <li><i class="ri-check-line"></i> Commercial license</li>
+        <li><i class="ri-check-line"></i> Priority rendering</li>
+        <li><i class="ri-check-line"></i> No watermarks</li>
+      </ul>
+      <button class="btn-form-submit pro-btn" id="proSignupBtn">
+        <i class="ri-vip-crown-line"></i> Start 7-Day Free Trial
+      </button>
+      <p class="form-fine">Cancel anytime. No charge during trial.</p>
+    </div>
+  </div>
+
+  <!-- INFO PAGE MODAL -->
+  <div class="modal-overlay" id="infoModal">
+    <div class="modal-box info-box">
+      <button class="modal-close" id="closeInfoModal"><i class="ri-close-line"></i></button>
+      <div id="infoContent"></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-mark">N</span>
+        <span class="logo-text">NeuralCanvas</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#generator">Generator</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="btn-ghost" id="navSigninBtn">Sign In</a>
+        <button class="btn-primary" id="navSignupBtn">
+          <i class="ri-user-add-line"></i> Sign Up Free
+        </button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#generator">Generator</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><button class="btn-primary w100" id="mobileSignupBtn"><i class="ri-user-add-line"></i> Sign Up Free</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas"></canvas>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        <span>Open Beta &bull; 2M+ Masterpieces Created</span>
+      </div>
+      <h1 class="hero-title reveal">
+        Turn Any Idea Into<br/>
+        <span class="gradient-text">AI-Generated Art</span>
+      </h1>
+      <p class="hero-sub reveal">
+        Type a prompt. Pick a style. Watch NeuralCanvas transform your words into breathtaking visual masterpieces in under 8 seconds.
+      </p>
+      <div class="hero-cta reveal">
+        <button class="btn-hero-primary" id="heroGetStarted">
+          <i class="ri-sparkling-2-fill"></i> Get Started Free
+        </button>
+        <a href="gallery.html" class="btn-hero-ghost">
+          <i class="ri-gallery-line"></i> Explore Gallery
+        </a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num">2M+</span><span class="stat-label">Artworks</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">140K</span><span class="stat-label">Creators</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Art Styles</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">4.9&#9733;</span><span class="stat-label">Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-gallery-float">
+      <div class="float-card fc-1">
+        <img src="https://picsum.photos/seed/hero_port1/260/340" alt="AI Art"/>
+        <div class="float-label">Portrait &bull; Realistic</div>
+      </div>
+      <div class="float-card fc-2">
+        <img src="https://picsum.photos/seed/hero_city1/220/290" alt="AI Art"/>
+        <div class="float-label">City &bull; Cyberpunk</div>
+      </div>
+      <div class="float-card fc-3">
+        <img src="https://picsum.photos/seed/hero_nat1/200/260" alt="AI Art"/>
+        <div class="float-label">Nature &bull; Fantasy</div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>Portrait Art</span><span class="sep">&#10022;</span>
+      <span>Cyberpunk Cities</span><span class="sep">&#10022;</span>
+      <span>Fantasy Worlds</span><span class="sep">&#10022;</span>
+      <span>Anime Style</span><span class="sep">&#10022;</span>
+      <span>Nature Landscapes</span><span class="sep">&#10022;</span>
+      <span>Abstract Dreams</span><span class="sep">&#10022;</span>
+      <span>Space and Cosmos</span><span class="sep">&#10022;</span>
+      <span>Architecture</span><span class="sep">&#10022;</span>
+      <span>Animals</span><span class="sep">&#10022;</span>
+      <span>Surrealism</span><span class="sep">&#10022;</span>
+      <span>Portrait Art</span><span class="sep">&#10022;</span>
+      <span>Cyberpunk Cities</span><span class="sep">&#10022;</span>
+      <span>Fantasy Worlds</span><span class="sep">&#10022;</span>
+      <span>Anime Style</span><span class="sep">&#10022;</span>
+      <span>Nature Landscapes</span><span class="sep">&#10022;</span>
+      <span>Abstract Dreams</span><span class="sep">&#10022;</span>
+      <span>Space and Cosmos</span><span class="sep">&#10022;</span>
+      <span>Architecture</span><span class="sep">&#10022;</span>
+      <span>Animals</span><span class="sep">&#10022;</span>
+      <span>Surrealism</span><span class="sep">&#10022;</span>
+    </div>
+  </div>
+
+  <!-- GENERATOR -->
+  <section class="generator-section" id="generator">
+    <div class="container">
+      <div class="section-label reveal">Smart AI Generator</div>
+      <h2 class="section-title reveal">Describe It. <span class="gradient-text">See It.</span></h2>
+      <p class="section-sub reveal">Our prompt-aware AI maps your words to matching visuals instantly.</p>
+      <div class="generator-wrap reveal">
+        <div class="gen-controls">
+          <div class="gen-prompt-area">
+            <i class="ri-quill-pen-line gen-icon"></i>
+            <textarea id="promptInput" class="gen-textarea" placeholder="Describe your image... e.g. 'a beautiful girl in a cyberpunk city'" rows="3"></textarea>
+          </div>
+          <div class="gen-style-row">
+            <label class="gen-label">Art Style</label>
+            <div class="style-pills" id="stylePills">
+              <button class="style-pill active" data-style="Realistic">Realistic</button>
+              <button class="style-pill" data-style="Anime">Anime</button>
+              <button class="style-pill" data-style="Cyberpunk">Cyberpunk</button>
+              <button class="style-pill" data-style="Fantasy">Fantasy</button>
+              <button class="style-pill" data-style="Watercolor">Watercolor</button>
+              <button class="style-pill" data-style="Surreal">Surreal</button>
+            </div>
+          </div>
+          <div class="gen-meta-row">
+            <div class="gen-meta-item">
+              <label class="gen-label">Ratio</label>
+              <select class="gen-select" id="ratioSelect">
+                <option>1:1 Square</option>
+                <option>16:9 Wide</option>
+                <option>9:16 Portrait</option>
+              </select>
+            </div>
+            <div class="gen-meta-item">
+              <label class="gen-label">Quality</label>
+              <select class="gen-select" id="qualSelect">
+                <option>Standard</option>
+                <option>HD</option>
+                <option>4K Ultra</option>
+              </select>
+            </div>
+            <div class="gen-meta-item">
+              <label class="gen-label">Count</label>
+              <select class="gen-select" id="countSelect">
+                <option value="1">1 Image</option>
+                <option value="2">2 Images</option>
+                <option value="4">4 Images</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-generate" id="generateBtn">
+            <span class="gen-btn-idle"><i class="ri-sparkling-2-fill"></i> Generate Artwork</span>
+            <span class="gen-btn-loading" style="display:none"><span class="gen-spinner"></span> Creating...</span>
+          </button>
+          <div class="prompt-suggestions">
+            <span class="sug-label">Try:</span>
+            <button class="sug-pill" data-prompt="A beautiful girl with long hair in golden sunlight, portrait">Girl portrait</button>
+            <button class="sug-pill" data-prompt="Dense tropical rainforest with misty waterfalls and sunbeams">Nature forest</button>
+            <button class="sug-pill" data-prompt="Neon-lit cyberpunk city at midnight, rain-soaked streets, flying cars">Cyberpunk city</button>
+            <button class="sug-pill" data-prompt="Anime girl with glowing blue eyes in cherry blossom forest">Anime girl</button>
+            <button class="sug-pill" data-prompt="Majestic lion on the African savanna at golden sunset">Lion animal</button>
+            <button class="sug-pill" data-prompt="Classic red Ferrari racing on mountain highway, speed blur">Sports car</button>
+          </div>
+          <div class="category-indicator" id="categoryIndicator" style="display:none">
+            <span class="cat-dot"></span>
+            <span>Detected: <strong id="catName"></strong></span>
+          </div>
+        </div>
+        <div class="gen-output-area">
+          <div class="gen-output" id="genOutput">
+            <div class="gen-idle" id="genIdle">
+              <div class="gen-idle-icon"><i class="ri-image-ai-line"></i></div>
+              <p>Your AI artwork appears here</p>
+              <span>Enter a prompt and hit Generate</span>
+            </div>
+            <div class="gen-loading" id="genLoading" style="display:none">
+              <div class="loading-ring"><div class="lr-inner"></div></div>
+              <p class="loading-msg" id="loadingMsg">Analyzing your prompt...</p>
+              <div class="loading-bar"><div class="lb-fill" id="lbFill"></div></div>
+            </div>
+            <div class="gen-results" id="genResults" style="display:none">
+              <div class="results-grid" id="resultsGrid"></div>
+              <div class="results-footer">
+                <button class="res-btn" id="regenBtn"><i class="ri-refresh-line"></i> Regenerate</button>
+                <button class="res-btn res-btn-primary" id="downloadAllBtn"><i class="ri-download-cloud-2-line"></i> Download All</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-label reveal">Why NeuralCanvas</div>
+      <h2 class="section-title reveal">Built for <span class="gradient-text">Real Creators</span></h2>
+      <p class="section-sub reveal">Every feature is designed to amplify your creative output.</p>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="fc-icon-wrap"><i class="ri-brain-line"></i></div>
+          <h3>Smart Prompt AI</h3>
+          <p>Understands context — "girl," "city," "anime" — and finds the perfect visual match every time.</p>
+          <a href="#generator" class="fc-link">Try it <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon-wrap"><i class="ri-palette-line"></i></div>
+          <h3>50+ Art Styles</h3>
+          <p>Switch between Realistic, Anime, Cyberpunk, Fantasy, Watercolor and dozens more instantly.</p>
+          <a href="#generator" class="fc-link">Explore <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon-wrap"><i class="ri-flashlight-line"></i></div>
+          <h3>8-Second Generation</h3>
+          <p>Powered by distributed GPUs. Your artwork renders in under 8 seconds — no queue, no wait.</p>
+          <a href="#generator" class="fc-link">Generate <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon-wrap"><i class="ri-download-cloud-2-line"></i></div>
+          <h3>4K HD Downloads</h3>
+          <p>Export in publication-ready 4K quality. Commercial license included with Pro plans.</p>
+          <a href="#pricing" class="fc-link">View plans <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon-wrap"><i class="ri-gallery-line"></i></div>
+          <h3>Community Gallery</h3>
+          <p>Browse, like, and get inspired by 2M+ artworks from creators worldwide.</p>
+          <a href="gallery.html" class="fc-link">Open gallery <i class="ri-arrow-right-line"></i></a>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon-wrap"><i class="ri-lock-2-line"></i></div>
+          <h3>Private and Secure</h3>
+          <p>Your prompts and images are encrypted. We never train on your data without consent.</p>
+          <a href="#" class="fc-link footer-link" data-page="privacy">Learn more <i class="ri-arrow-right-line"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PREVIEW -->
+  <section class="gallery-preview-section" id="galleryPreview">
+    <div class="container">
+      <div class="section-label reveal">Community Gallery</div>
+      <h2 class="section-title reveal">Infinite <span class="gradient-text">Inspiration</span></h2>
+      <p class="section-sub reveal">A taste of what creators are making with NeuralCanvas.</p>
+      <div class="gp-grid reveal">
+        <div class="gp-item"><img src="https://picsum.photos/seed/prev1/400/500" alt="AI Art"/><div class="gp-hover"><span>Fantasy</span></div></div>
+        <div class="gp-item gp-tall"><img src="https://picsum.photos/seed/prev2/400/600" alt="AI Art"/><div class="gp-hover"><span>Portrait</span></div></div>
+        <div class="gp-item"><img src="https://picsum.photos/seed/prev3/400/420" alt="AI Art"/><div class="gp-hover"><span>Cyberpunk</span></div></div>
+        <div class="gp-item"><img src="https://picsum.photos/seed/prev4/400/460" alt="AI Art"/><div class="gp-hover"><span>Nature</span></div></div>
+        <div class="gp-item gp-tall"><img src="https://picsum.photos/seed/prev5/400/580" alt="AI Art"/><div class="gp-hover"><span>Anime</span></div></div>
+        <div class="gp-item"><img src="https://picsum.photos/seed/prev6/400/400" alt="AI Art"/><div class="gp-hover"><span>Abstract</span></div></div>
+      </div>
+      <div class="gallery-cta reveal">
+        <a href="gallery.html" class="btn-hero-primary"><i class="ri-gallery-line"></i> View Full Gallery</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="hiw-section" id="how-it-works">
+    <div class="container">
+      <div class="section-label reveal">Process</div>
+      <h2 class="section-title reveal">From Idea to Art in <span class="gradient-text">3 Steps</span></h2>
+      <div class="hiw-steps">
+        <div class="hiw-step reveal">
+          <div class="hiw-num">01</div>
+          <div class="hiw-ico"><i class="ri-quill-pen-fill"></i></div>
+          <h3>Describe Your Vision</h3>
+          <p>Type anything — a character, a scene, a feeling. Our AI understands natural language and intent.</p>
+        </div>
+        <div class="hiw-arrow reveal"><i class="ri-arrow-right-line"></i></div>
+        <div class="hiw-step reveal">
+          <div class="hiw-num">02</div>
+          <div class="hiw-ico"><i class="ri-palette-fill"></i></div>
+          <h3>Choose Your Style</h3>
+          <p>Select from 50+ curated art styles — Anime, Realistic, Cyberpunk, Fantasy, and more.</p>
+        </div>
+        <div class="hiw-arrow reveal"><i class="ri-arrow-right-line"></i></div>
+        <div class="hiw-step reveal">
+          <div class="hiw-num">03</div>
+          <div class="hiw-ico"><i class="ri-download-cloud-fill"></i></div>
+          <h3>Generate and Download</h3>
+          <p>Your artwork renders in seconds. Download in HD or 4K, with commercial rights on Pro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-label reveal">Pricing</div>
+      <h2 class="section-title reveal">Start Free, <span class="gradient-text">Scale Up</span></h2>
+      <p class="section-sub reveal">No credit card required. Cancel anytime.</p>
+      <div class="pricing-toggle reveal">
+        <span class="pt-opt active" id="ptMonthly">Monthly</span>
+        <div class="pt-switch" id="pricingToggle"><div class="pt-thumb"></div></div>
+        <span class="pt-opt" id="ptAnnual">Annual <span class="save-tag">Save 30%</span></span>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="pc-tier">Free</div>
+          <div class="pc-price-wrap"><span class="pc-dollar">$</span><span class="pc-num" data-m="0" data-a="0">0</span><span class="pc-mo">/mo</span></div>
+          <p class="pc-desc">Perfect for exploring AI creativity.</p>
+          <ul class="pc-list">
+            <li><i class="ri-check-line"></i>20 images/month</li>
+            <li><i class="ri-check-line"></i>Standard quality</li>
+            <li><i class="ri-check-line"></i>10 art styles</li>
+            <li><i class="ri-check-line"></i>Gallery access</li>
+            <li class="dim"><i class="ri-close-line"></i>Commercial license</li>
+            <li class="dim"><i class="ri-close-line"></i>HD downloads</li>
+          </ul>
+          <button class="btn-pc" id="freeGetStarted">Get Started Free</button>
+        </div>
+        <div class="pricing-card featured reveal">
+          <div class="pc-popular">Most Popular</div>
+          <div class="pc-tier">Pro</div>
+          <div class="pc-price-wrap"><span class="pc-dollar">$</span><span class="pc-num" data-m="19" data-a="13">19</span><span class="pc-mo">/mo</span></div>
+          <p class="pc-desc">For serious creators and freelancers.</p>
+          <ul class="pc-list">
+            <li><i class="ri-check-line"></i>500 images/month</li>
+            <li><i class="ri-check-line"></i>HD 1080px quality</li>
+            <li><i class="ri-check-line"></i>All 50+ styles</li>
+            <li><i class="ri-check-line"></i>Commercial license</li>
+            <li><i class="ri-check-line"></i>Priority rendering</li>
+            <li><i class="ri-check-line"></i>No watermarks</li>
+          </ul>
+          <button class="btn-pc btn-pc-pro" id="proStartTrial">Start Pro Trial</button>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="pc-tier">Creator</div>
+          <div class="pc-price-wrap"><span class="pc-dollar">$</span><span class="pc-num" data-m="49" data-a="34">49</span><span class="pc-mo">/mo</span></div>
+          <p class="pc-desc">For studios, agencies, and power users.</p>
+          <ul class="pc-list">
+            <li><i class="ri-check-line"></i>Unlimited images</li>
+            <li><i class="ri-check-line"></i>4K Ultra quality</li>
+            <li><i class="ri-check-line"></i>Custom model training</li>
+            <li><i class="ri-check-line"></i>Full commercial rights</li>
+            <li><i class="ri-check-line"></i>API access</li>
+            <li><i class="ri-check-line"></i>Dedicated support</li>
+          </ul>
+          <button class="btn-pc" id="creatorGoCreate">Go Create</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-section" id="testimonials">
+    <div class="container">
+      <div class="section-label reveal">Testimonials</div>
+      <h2 class="section-title reveal">Loved by <span class="gradient-text">140K Creators</span></h2>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"When I type 'forest at dawn' I actually get forest images. That accuracy is game-changing."</p>
+          <div class="testi-user"><img src="https://i.pravatar.cc/48?img=47" alt="Zara"/><div><b>Zara M.</b><span>Creative Director</span></div></div>
+        </div>
+        <div class="testi-card featured-t reveal">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Type 'anime girl in rain' — you get exactly that. My Behance views tripled in one month."</p>
+          <div class="testi-user"><img src="https://i.pravatar.cc/48?img=12" alt="Kai"/><div><b>Kai R.</b><span>Digital Artist</span></div></div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"For game concept art, type the character and get exactly the right style. Cut pre-production by 60%."</p>
+          <div class="testi-user"><img src="https://i.pravatar.cc/48?img=33" alt="Priya"/><div><b>Priya S.</b><span>Indie Game Developer</span></div></div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The category detection means every generated image actually matches our articles. Social engagement up 40%."</p>
+          <div class="testi-user"><img src="https://i.pravatar.cc/48?img=68" alt="Marcus"/><div><b>Marcus T.</b><span>Head of Content</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner reveal">
+        <div class="cta-orb c1"></div>
+        <div class="cta-orb c2"></div>
+        <h2>Start Creating <span class="gradient-text">Right Now</span></h2>
+        <p>Join 140,000+ creators. Free forever, no credit card required.</p>
+        <div class="cta-btns">
+          <button class="btn-hero-primary" id="ctaGetStarted"><i class="ri-sparkling-2-fill"></i> Get Started Free</button>
+          <a href="#generator" class="btn-hero-ghost"><i class="ri-play-circle-line"></i> Try the Generator</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-mark">N</span><span class="logo-text">NeuralCanvas</span>
+          </a>
+          <p>AI-powered art generation for creators, dreamers, and innovators worldwide.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i class="ri-twitter-x-line"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="#" aria-label="Discord"><i class="ri-discord-line"></i></a>
+            <a href="#" aria-label="YouTube"><i class="ri-youtube-line"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features" class="footer-link">Features</a></li>
+            <li><a href="#generator" class="footer-link">AI Generator</a></li>
+            <li><a href="gallery.html" class="footer-link">Gallery</a></li>
+            <li><a href="#pricing" class="footer-link">Pricing</a></li>
+            <li><a href="#" class="footer-link" data-page="api">API Access</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#" class="footer-link" data-page="docs">Documentation</a></li>
+            <li><a href="#" class="footer-link" data-page="blog">Blog</a></li>
+            <li><a href="#" class="footer-link" data-page="guides">Prompt Guide</a></li>
+            <li><a href="#" class="footer-link" data-page="changelog">Changelog</a></li>
+            <li><a href="#" class="footer-link" data-page="status">Status</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#" class="footer-link" data-page="about">About Us</a></li>
+            <li><a href="#" class="footer-link" data-page="careers">Careers</a></li>
+            <li><a href="#" class="footer-link" data-page="press">Press</a></li>
+            <li><a href="#" class="footer-link" data-page="privacy">Privacy Policy</a></li>
+            <li><a href="#" class="footer-link" data-page="terms">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 NeuralCanvas Inc. All rights reserved.</p>
+        <div class="footer-badges"><span>&#128274; SOC 2</span><span>&#127807; Carbon Neutral</span><span>&#10003; GDPR</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="ri-arrow-up-line"></i></button>
+  <script src="script.js"></script>
+</body>
+</html>
